@@ -35,12 +35,26 @@ SYSTEM_PACKAGES=(
 )
 
 # Build tools and dependencies
+#BUILD_PACKAGES=(
+#    make
+#    gettext
+#    meson
+#    glib2-devel
+#    sassc
+#)
+
 BUILD_PACKAGES=(
     make
     gettext
     meson
     glib2-devel
     sassc
+    cargo
+    rust
+    gcc
+    pkgconf-pkg-config
+    gtk4-devel
+    libadwaita-devel
 )
 
 # Packages to remove from the final image
@@ -121,7 +135,6 @@ rm -f "${CODEX_DIR}/chatgpt.x86_64.rpm"
 # ------------------------------------------------------------------------------
 # Google Chrome
 # ------------------------------------------------------------------------------
-
 bash /ctx/google-chrome.sh
 
 
