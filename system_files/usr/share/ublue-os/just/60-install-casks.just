@@ -9,3 +9,8 @@ spino-install-framework-tool:
     brew trust ublue-os/tap
     brew tap ublue-os/tap
     brew install --cask framework-tool
+
+# Install Codex with Homebrew
+spino-install-codex:
+    #!/usr/bin/env bash
+    brew install --cask codex
