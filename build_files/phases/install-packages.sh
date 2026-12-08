@@ -14,32 +14,11 @@ SYSTEM_PACKAGES=(
     dnf5-plugins
 )
 
-# Build tools and dependencies
-#BUILD_PACKAGES=(
-#    make
-#    gettext
-#    meson
-#    glib2-devel
-#    sassc
-#)
+# Install System Packages and Utilities
+dnf5 install -y "${SYSTEM_PACKAGES[@]}"
 
-BUILD_PACKAGES=(
-    make
-    gettext
-    meson
-    glib2-devel
-    sassc
-    cargo
-    rust
-    gcc
-    pkgconf-pkg-config
-    gtk4-devel
-    libadwaita-devel
-)
-
-dnf5 install -y \
-    "${SYSTEM_PACKAGES[@]}" \
-    "${BUILD_PACKAGES[@]}"
+# Install Packages needed to build/develop software
+bash /ctx/phases/build-packages.sh
 
 # Tailscale
 dnf5 config-manager addrepo --overwrite \
