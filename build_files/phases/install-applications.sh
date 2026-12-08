@@ -28,4 +28,4 @@ bash /ctx/phases/google-chrome.sh
 # ------------------------------------------------------------------------------
 # Silverblue Setup
 # ------------------------------------------------------------------------------
-dnf5 install -y /ctx/rpms/silverblue-setup-1.0.0-1.fc45.x86_64.rpm
+dnf5 install -y /ctx/rpms/silverblue-setup-1.0.0-2.fc45.x86_64.rpm
