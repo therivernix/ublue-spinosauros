@@ -5,10 +5,9 @@ set -oue pipefail
 #source /ctx/oci/tr-osforge/build/helpers/utils.sh
 ###############################################################################
 # IMPORTANT CONVENTIONS (from @ublue-os/bluefin):
-# - Always clean up temporary repository files after installation
 # - Use $DNF_CMD exclusively (never dnf or yum)
 # - Always use -y flag for non-interactive operations
-# - Remove repo files to keep the image clean (repos don't work at runtime)
+# - Repository cleanup is handled by clean-image.sh
 ###############################################################################
 
 ### Install Google Chrome from Official Repository
@@ -37,10 +36,5 @@ EOF
 echo "Installing"
 
 dnf5 install -y google-chrome-stable
-
-
-echo "Cleanup"
-# Clean up repo file (required - repos don't work at runtime in bootc images)
-rm -rf /etc/yum.repos.d/google-chrome.repo
 
 echo "done"

@@ -16,6 +16,11 @@ dnf5 config-manager disable \
     fedora-multimedia \
     tailscale-stable
 
+# Remove application repositories used during the image build.
+rm -f -- \
+    /etc/yum.repos.d/google-chrome.repo \
+    /etc/yum.repos.d/1password.repo
+
 # Remove unwanted packages without removing dependencies
 dnf5 remove -y --no-autoremove \
     "${REMOVE_PACKAGES[@]}"
