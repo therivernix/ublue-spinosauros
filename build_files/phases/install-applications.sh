@@ -35,3 +35,8 @@ bash /ctx/phases/1password.sh
 # Silverblue Setup
 # ------------------------------------------------------------------------------
 dnf5 install -y /ctx/rpms/silverblue-setup-1.0.0-6.fc45.x86_64.rpm
+
+# ------------------------------------------------------------------------------
+# Spinosauros Commands
+# ------------------------------------------------------------------------------
+dnf5 install -y /ctx/rpms/spino-ujust-1.0.0-1.fc45.noarch.rpm
