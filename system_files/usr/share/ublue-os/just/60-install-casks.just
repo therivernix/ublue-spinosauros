@@ -28,6 +28,10 @@ spino-install-homebrew-fedora-ai-sandbox:
         grep -Fqx "$init" ~/.bashrc || printf "\\n%s\\n" "$init" >> ~/.bashrc
     '
 
+# Install ChatGPT Desktop in the Fedora AI sandbox (no host GUI in isolated mode)
+spino-install-chatgpt-fedora-ai-sandbox:
+    nsl run -m fedora-ai-sandbox --root --cd / dnf install -y https://persistent.oaistatic.com/codex-app-prod/linux/rpm/latest/chatgpt.x86_64.rpm
+
 spino-install-1password:
     #!/usr/bin/env bash
     brew trust ublue-os/tap
