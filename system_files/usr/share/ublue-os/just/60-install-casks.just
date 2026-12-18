@@ -8,6 +8,26 @@ spino-install-nsl:
     fi
     nsl doctor
 
+# Create an isolated Fedora 44 AI sandbox with NSL
+spino-create-fedora-ai-sandbox:
+    nsl create fedora-ai-sandbox --distro fedora:44 --isolated
+
+# Install Homebrew inside the existing Fedora AI sandbox
+spino-install-homebrew-fedora-ai-sandbox:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    nsl run -m fedora-ai-sandbox --root dnf install -y /usr/bin/curl git gcc gcc-c++ make procps-ng file
+    nsl run -m fedora-ai-sandbox /bin/bash -ec '
+        brew=/home/linuxbrew/.linuxbrew/bin/brew
+        if [[ ! -x "$brew" ]]; then
+            installer=$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)
+            /bin/bash -c "$installer"
+        fi
+        "$brew" --version
+        init="eval \"\$($brew shellenv bash)\""
+        grep -Fqx "$init" ~/.bashrc || printf "\\n%s\\n" "$init" >> ~/.bashrc
+    '
+
 spino-install-1password:
     #!/usr/bin/env bash
     brew trust ublue-os/tap
