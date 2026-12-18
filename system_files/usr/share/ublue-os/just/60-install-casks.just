@@ -16,14 +16,19 @@ spino-create-fedora-ai-sandbox:
 spino-install-homebrew-fedora-ai-sandbox:
     #!/usr/bin/env bash
     set -euo pipefail
-    nsl run -m fedora-ai-sandbox --root --cd / dnf install -y /usr/bin/curl git gcc gcc-c++ make procps-ng file
+    # Provide archive tools for Portable Ruby and Fedora's Ruby 4.0 as a fallback.
+    nsl run -m fedora-ai-sandbox --root --cd / dnf install -y \
+        /usr/bin/curl git gcc gcc-c++ make procps-ng file tar gzip ruby
     nsl run -m fedora-ai-sandbox --cd / /bin/bash -ec '
         brew=/home/linuxbrew/.linuxbrew/bin/brew
-        if [[ ! -x "$brew" ]]; then
+        if [[ -x "$brew" ]]; then
+            # The installer can leave brew behind when its initial update fails.
+            "$brew" update --force
+        else
             installer=$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)
             /bin/bash -c "$installer"
         fi
-        "$brew" --version
+        "$brew" config
         init="eval \"\$($brew shellenv bash)\""
         grep -Fqx "$init" ~/.bashrc || printf "\\n%s\\n" "$init" >> ~/.bashrc
     '
