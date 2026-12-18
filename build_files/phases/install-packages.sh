@@ -12,10 +12,27 @@ SYSTEM_PACKAGES=(
     xdg-terminal-exec
     gum
     dnf5-plugins
+
+    # NSL host requirements and Wayland window forwarding
+    'systemd-container >= 259'
+    qemu-system-x86-core
+    edk2-ovmf
+    virtiofsd
+    openssh-clients
+    shadow-utils
+    util-linux
+    waypipe
 )
 
 # Install System Packages and Utilities
 dnf5 install -y "${SYSTEM_PACKAGES[@]}"
+
+for helper in /usr/lib/systemd/systemd-ssh-proxy /usr/libexec/virtiofsd; do
+    if [[ ! -x "$helper" ]]; then
+        echo "Missing NSL helper: $helper" >&2
+        exit 1
+    fi
+done
 
 # Install Packages needed to build/develop software
 bash /ctx/phases/build-packages.sh

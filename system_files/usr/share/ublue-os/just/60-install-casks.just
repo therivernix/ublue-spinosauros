@@ -1,3 +1,13 @@
+# Install NSL and check host support
+spino-install-nsl:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    if ! command -v nsl >/dev/null; then
+        brew tap frostyard/tap
+        brew install --cask frostyard/tap/nsl
+    fi
+    nsl doctor
+
 spino-install-1password:
     #!/usr/bin/env bash
     brew trust ublue-os/tap
