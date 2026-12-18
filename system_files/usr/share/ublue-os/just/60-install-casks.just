@@ -16,8 +16,8 @@ spino-create-fedora-ai-sandbox:
 spino-install-homebrew-fedora-ai-sandbox:
     #!/usr/bin/env bash
     set -euo pipefail
-    nsl run -m fedora-ai-sandbox --root dnf install -y /usr/bin/curl git gcc gcc-c++ make procps-ng file
-    nsl run -m fedora-ai-sandbox /bin/bash -ec '
+    nsl run -m fedora-ai-sandbox --root --cd / dnf install -y /usr/bin/curl git gcc gcc-c++ make procps-ng file
+    nsl run -m fedora-ai-sandbox --cd / /bin/bash -ec '
         brew=/home/linuxbrew/.linuxbrew/bin/brew
         if [[ ! -x "$brew" ]]; then
             installer=$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)
