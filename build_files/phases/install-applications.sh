@@ -42,16 +42,16 @@ dnf5 install -y /ctx/rpms/silverblue-setup-1.0.0-6.fc45.x86_64.rpm
 dnf5 install -y /ctx/rpms/spino-ujust-1.0.0-2.fc45.noarch.rpm
 
 # ------------------------------------------------------------------------------
-# Chairlift system integration
+# Chairlift GUI
 # ------------------------------------------------------------------------------
 CHAIRLIFT_URL="$(
     curl -fsSL --retry 3 \
         "https://api.github.com/repos/frostyard/chairlift/releases/latest" |
     jq -er '
         [.assets[]
-        | select(.name | test("^frostyard-chairlift-system-integration-.*\\.x86_64\\.rpm$"))
+        | select(.name | test("^frostyard-chairlift-[0-9].*\\.x86_64\\.rpm$"))
         | .browser_download_url]
-        | if length == 1 then .[0] else error("Expected one Chairlift RPM, found \(length)") end
+        | if length == 1 then .[0] else error("Expected one Chairlift GUI RPM, found \(length)") end
     '
 )"
 
