@@ -41,22 +41,20 @@ fi
 
 # Check for updates
 print_header "Checking for firmware updates"
+sudo fwupdtool get-updates 2>&1 || true
 
-UPDATE_OUTPUT="$(sudo fwupdtool get-updates 2>&1 || true)"
-
-echo "$UPDATE_OUTPUT"
-
-# Apply updates
+# Apply updates. Stream prompts to the caller while checking for reboot hints.
 print_header "Applying firmware updates"
-
-UPDATE_RUN_OUTPUT="$(sudo fwupdtool update 2>&1 || true)"
-
-echo "$UPDATE_RUN_OUTPUT"
+if ! reboot_hint=$(sudo fwupdtool update 2>&1 | tee -a /dev/stderr |
+    { grep -Ei "reboot|restart required|pending reboot" || true; }); then
+    print_error "Firmware update did not complete."
+    exit 1
+fi
 
 # Detect reboot requirement
 print_header "Post-update status"
 
-if echo "$UPDATE_RUN_OUTPUT" | grep -qiE "reboot|restart required|pending reboot"; then
+if [[ -n "$reboot_hint" ]]; then
     print_warn "A reboot is required to complete firmware updates."
 
     read -rp "$(echo -e "${YELLOW}Reboot now? [y/N]: ${RESET}")" REPLY
@@ -76,4 +74,6 @@ fi
 
 print_header "Done"
 
-read -rp "$(echo -e "${CYAN}Press Enter to close this Terminal window...${RESET}")"
+if [[ ${SPINO_GUI:-} != 1 ]]; then
+    read -rp "$(echo -e "${CYAN}Press Enter to close this Terminal window...${RESET}")"
+fi

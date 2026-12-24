@@ -70,6 +70,11 @@ spino-install-flatpaks:
         dev.mufeed.Wordbook
     )
 
+    installed=0
     for app in "${APPS[@]}"; do
+        if [[ ${SPINO_GUI:-} == 1 ]]; then
+            printf 'Installing %s (%d of %d)\n' "$app" "$((installed + 1))" "${#APPS[@]}"
+        fi
         flatpak install --system -y flathub "$app"
+        installed=$((installed + 1))
     done

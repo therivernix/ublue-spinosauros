@@ -18,7 +18,16 @@ echo
 
 REBASE_TARGET="${IMAGE}:latest"
 
-if gum confirm --default=no "Would you like to pin to a specific build date?"; then
+confirm() {
+    if [[ ${SPINO_GUI:-} == 1 ]]; then
+        local answer
+        read -rp "$1 [y/N]: " answer && [[ "$answer" == y ]]
+    else
+        gum confirm "${@:2}" "$1"
+    fi
+}
+
+if confirm "Would you like to pin to a specific build date?" --default=no; then
     echo "Fetching available builds..."
 
     # Adjust this depending on your tag format
@@ -31,7 +40,14 @@ if gum confirm --default=no "Would you like to pin to a specific build date?"; t
         exit 1
     fi
 
-    selected_tag="$(gum choose cancel "${valid_tags[@]}")"
+    if [[ ${SPINO_GUI:-} == 1 ]]; then
+        printf 'Build: %s\n' "${valid_tags[@]}"
+        read -rp "Select build: " selected_tag || exit 1
+        [[ "$selected_tag" == cancel ]] && exit 125
+        printf '%s\n' "${valid_tags[@]}" | grep -Fxq -- "$selected_tag" || exit 1
+    else
+        selected_tag="$(gum choose cancel "${valid_tags[@]}")"
+    fi
 
     [[ "$selected_tag" == "cancel" || "$selected_tag" == "" ]] && exit 0
 
@@ -39,7 +55,10 @@ if gum confirm --default=no "Would you like to pin to a specific build date?"; t
 fi
 
 
-gum confirm "Confirm rebase to ${REBASE_TARGET}?" || exit 1
+if ! confirm "Confirm rebase to ${REBASE_TARGET}?"; then
+    [[ ${SPINO_GUI:-} == 1 ]] && exit 125
+    exit 1
+fi
 
 
 if grep -q "^LockLayering=true" /etc/rpm-ostreed.conf; then
