@@ -42,7 +42,7 @@ dnf5 install -y /ctx/rpms/silverblue-setup-1.0.0-6.fc45.x86_64.rpm
 # ------------------------------------------------------------------------------
 # Command Center
 # ------------------------------------------------------------------------------
-dnf5 install -y /ctx/rpms/spino-ujust-1.4.0-1.fc45.noarch.rpm
+dnf5 install -y /ctx/rpms/spino-ujust-1.5.0-1.fc45.noarch.rpm
 
 # ------------------------------------------------------------------------------
 # Chairlift GUI
@@ -60,3 +60,20 @@ CHAIRLIFT_URL="$(
 
 echo "Installing Chairlift from ${CHAIRLIFT_URL}"
 dnf5 install -y "${CHAIRLIFT_URL}"
+
+# ------------------------------------------------------------------------------
+# systemd-manager-tui
+# ------------------------------------------------------------------------------
+SYSTEMD_MANAGER_TUI_URL="$(
+    curl -fsSL --retry 3 \
+        "https://api.github.com/repos/matheus-git/systemd-manager-tui/releases/latest" |
+    jq -er '
+        [.assets[]
+        | select(.name | test("^systemd-manager-tui[-_][0-9].*[._]x86_64\\.rpm$"))
+        | .browser_download_url]
+        | if length == 1 then .[0] else error("Expected one systemd-manager-tui x86_64 RPM, found \(length)") end
+    '
+)"
+
+echo "Installing systemd-manager-tui from ${SYSTEMD_MANAGER_TUI_URL}"
+dnf5 install -y "${SYSTEMD_MANAGER_TUI_URL}"
