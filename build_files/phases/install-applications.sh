@@ -39,7 +39,7 @@ dnf5 install -y /ctx/rpms/silverblue-setup-1.0.0-6.fc45.x86_64.rpm
 # ------------------------------------------------------------------------------
 # Command Center
 # ------------------------------------------------------------------------------
-dnf5 install -y /ctx/rpms/spino-ujust-1.0.0-2.fc45.noarch.rpm
+dnf5 install -y /ctx/rpms/spino-ujust-1.1.0-1.fc45.noarch.rpm
 
 # ------------------------------------------------------------------------------
 # Chairlift GUI
