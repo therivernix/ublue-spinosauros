@@ -9,6 +9,7 @@ SYSTEM_PACKAGES=(
     jq
     unzip
     git
+    gnupg2
     xdg-terminal-exec
     gum
     dnf5-plugins

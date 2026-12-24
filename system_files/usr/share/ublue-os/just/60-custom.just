@@ -9,6 +9,15 @@ import "/usr/share/ublue-os/just/60-framework-controls.just"
 import "/usr/share/ublue-os/just/60-luks-passphrases.just"
 import "/usr/share/ublue-os/just/60-firmware.just"
 
+# Set up and start rootless Docker for the current user
+spino-enable-rootless-docker:
+    #!/usr/bin/env bash
+    if (( EUID == 0 )); then
+        echo "Run ujust spino-enable-rootless-docker as your regular user without sudo." >&2
+        exit 1
+    fi
+    exec /usr/bin/dockerd-rootless-setuptool.sh install
+
 # Add the current user to the kvm group for hardware virtualization
 spino-enable-kvm:
     #!/usr/bin/env bash

@@ -1,3 +1,6 @@
+# Docker
+bash /ctx/phases/docker.sh
+
 CODEX_DIR="/usr/share/ublue-os-spinosauros/codex"
 
 CODEX_URL="https://persistent.oaistatic.com/codex-app-prod/linux/rpm/latest/chatgpt.x86_64.rpm"
