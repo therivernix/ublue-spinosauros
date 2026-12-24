@@ -71,6 +71,8 @@ for app in "${APPS[@]}"; do
     "$FLATPAK" install --system -y flathub "$app"
 done
 
+bash "$(dirname "$0")/installLoupeCodecs.sh"
+
 ########################################
 # Mark setup as complete
 ########################################
