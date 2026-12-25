@@ -4,7 +4,6 @@ REMOVE_PACKAGES=(
     gnome-extensions-app
     htop
     nvtop
-    sassc
 )
 
 # Disable COPR repositories

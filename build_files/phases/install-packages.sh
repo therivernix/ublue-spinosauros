@@ -37,9 +37,6 @@ for helper in /usr/lib/systemd/systemd-ssh-proxy /usr/libexec/virtiofsd; do
     fi
 done
 
-# Install Packages needed to build/develop software
-bash /ctx/phases/build-packages.sh
-
 # Tailscale
 dnf5 config-manager addrepo --overwrite \
     --from-repofile="${TAILSCALE_REPO}"

@@ -4,11 +4,21 @@ FROM scratch AS ctx
 COPY build_files /
 COPY system_files /system_files
 
+# Keep the compiler and development headers in a separate stage.
+FROM ghcr.io/ublue-os/silverblue-main AS silverblue
+FROM silverblue AS asdbctl-build
+RUN dnf5 install -y cargo gcc pkgconf-pkg-config systemd-devel
+COPY --from=ctx /asdbctl /tmp/asdbctl
+RUN cargo build --locked --release --manifest-path /tmp/asdbctl/Cargo.toml && \
+    install -Dm0755 /tmp/asdbctl/target/release/asdbctl /out/usr/bin/asdbctl && \
+    install -Dm0644 /tmp/asdbctl/LICENSE /out/usr/share/licenses/asdbctl/LICENSE && \
+    install -Dm0644 /tmp/asdbctl/rules.d/20-asd-backlight.rules /out/usr/lib/udev/rules.d/70-asd-backlight.rules
+
 # Base Image
 # FROM ghcr.io/ublue-os/bazzite:stable@sha256:b923f92d5a5b59eb992e269383eba2744601052da9d3d1595f76e79aa6ce2df0
 # FROM ghcr.io/ublue-os/bluefin:stable-daily
 # FROM ghcr.io/ublue-os/bluefin-dx:stable
-FROM ghcr.io/ublue-os/silverblue-main
+FROM silverblue
 
 ## Other possible base images include:
 # FROM ghcr.io/ublue-os/bazzite:testing
@@ -36,6 +46,7 @@ FROM ghcr.io/ublue-os/silverblue-main
 ## Homebrew will be installed automatically on first boot.
 
 COPY --from=ghcr.io/ublue-os/brew:latest /system_files /
+COPY --from=asdbctl-build /out/ /
 
 ### MODIFICATIONS
 ## Make modifications desired in your image and install packages
@@ -59,4 +70,5 @@ RUN --mount=type=cache,dst=/var/cache \
 
 ### LINTING
 ## Verify final image and contents are correct.
+RUN /usr/bin/asdbctl --help
 RUN bootc container lint
