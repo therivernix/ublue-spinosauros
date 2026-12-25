@@ -78,8 +78,3 @@ spino-install-flatpaks:
         flatpak install --system -y flathub "$app"
         installed=$((installed + 1))
     done
-
-    just spino-install-loupe-codecs
-
-spino-install-loupe-codecs:
-    bash /usr/share/ublue-os-spinosauros/scripts/flatpaks/installLoupeCodecs.sh
