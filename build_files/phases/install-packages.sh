@@ -13,6 +13,7 @@ SYSTEM_PACKAGES=(
     xdg-terminal-exec
     gum
     dnf5-plugins
+    rpm-build
 
     # NSL host requirements and Wayland window forwarding
     'systemd-container >= 259'
