@@ -47,7 +47,6 @@ APPS=(
     org.gnome.FileRoller
     org.gnome.Firmware
     org.gnome.Logs
-    org.gnome.Loupe
     org.gnome.NautilusPreviewer
     org.gnome.Showtime
     org.gnome.SimpleScan
