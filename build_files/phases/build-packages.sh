@@ -3,7 +3,6 @@
 set -ouex pipefail
 
 BUILD_PACKAGES=(
-    loupe
     make
     gettext
     meson

@@ -5,6 +5,7 @@ SYSTEM_PACKAGES=(
     firefox
     firefox-langpacks
     yelp
+    loupe
     curl
     jq
     unzip
