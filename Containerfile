@@ -9,7 +9,7 @@ FROM ghcr.io/ublue-os/silverblue-main AS silverblue
 FROM silverblue AS asdbctl-build
 RUN dnf5 install -y cargo gcc pkgconf-pkg-config systemd-devel
 COPY --from=ctx /asdbctl /tmp/asdbctl
-RUN cargo build --locked --release --manifest-path /tmp/asdbctl/Cargo.toml && \
+RUN CARGO_HOME=/tmp/asdbctl-cargo cargo build --locked --release --manifest-path /tmp/asdbctl/Cargo.toml && \
     install -Dm0755 /tmp/asdbctl/target/release/asdbctl /out/usr/bin/asdbctl && \
     install -Dm0644 /tmp/asdbctl/LICENSE /out/usr/share/licenses/asdbctl/LICENSE && \
     install -Dm0644 /tmp/asdbctl/rules.d/20-asd-backlight.rules /out/usr/lib/udev/rules.d/70-asd-backlight.rules
