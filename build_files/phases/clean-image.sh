@@ -19,7 +19,8 @@ dnf5 config-manager disable \
 rm -f -- \
     /etc/yum.repos.d/docker-ce.repo \
     /etc/yum.repos.d/google-chrome.repo \
-    /etc/yum.repos.d/1password.repo
+    /etc/yum.repos.d/1password.repo \
+    /etc/yum.repos.d/rpmfusion-nonfree-steam.repo
 
 # Remove unwanted packages without removing dependencies
 dnf5 remove -y --no-autoremove \
