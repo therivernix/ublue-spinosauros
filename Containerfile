@@ -4,7 +4,7 @@ FROM scratch AS ctx
 COPY build_files /
 COPY system_files /system_files
 
-# Keep the compiler and development headers in a separate stage.
+# Build asdbctl in a separate stage.
 FROM ghcr.io/ublue-os/silverblue-main AS silverblue
 FROM silverblue AS asdbctl-build
 RUN dnf5 install -y cargo gcc pkgconf-pkg-config systemd-devel

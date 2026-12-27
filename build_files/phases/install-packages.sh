@@ -16,6 +16,12 @@ SYSTEM_PACKAGES=(
     dnf5-plugins
     rpm-build
 
+    # brew needs these system development tools to install and upgrade formulae.
+    gcc
+    gcc-c++
+    make
+    glibc-devel
+
     # NSL host requirements and Wayland window forwarding
     'systemd-container >= 259'
     qemu-system-x86-core
