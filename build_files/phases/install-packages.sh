@@ -31,6 +31,9 @@ SYSTEM_PACKAGES=(
     shadow-utils
     util-linux
     waypipe
+    
+    # This package is needed for IntuneMe
+    systemd-container
 )
 
 # Install System Packages and Utilities
