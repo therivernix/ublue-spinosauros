@@ -65,8 +65,5 @@ latest_github_rpm() {
     ' <<< "$paths"
 }
 
-CHAIRLIFT_URL=$(latest_github_rpm frostyard/chairlift '^frostyard-chairlift-[0-9][0-9A-Za-z._-]*\.x86_64\.rpm$')
-dnf5 install -y "$CHAIRLIFT_URL"
-
 SYSTEMD_MANAGER_TUI_URL=$(latest_github_rpm matheus-git/systemd-manager-tui '^systemd-manager-tui[-_][0-9][0-9A-Za-z._-]*[._]x86_64\.rpm$')
 dnf5 install -y "$SYSTEMD_MANAGER_TUI_URL"
